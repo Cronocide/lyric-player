@@ -232,7 +232,7 @@ export default function App(): JSX.Element {
 
       <footer className="footer">
         <small>
-          Vibe-coded by ChatGPT 5 on its free weekend.
+          Vibe-coded by <a href="https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpts-gpt-5-models-released-everything-you-need-to-know/">GPT-5</a> during its inaugural weekend.
         </small>
       </footer>
 

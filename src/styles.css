@@ -51,6 +51,13 @@ body {
   flex-wrap: wrap;
 }
 
+.inputs .file {
+  /* Make the two inputs split the row evenly */
+  flex: 1 1 0;
+  /* Let them wrap to a single column on narrow viewports */
+  min-width: 280px;
+}
+
 .file {
   display: inline-flex;
   align-items: center;
@@ -78,6 +85,11 @@ body {
   border: 1px solid var(--border);
   padding: 12px;
   border-radius: 10px;
+}
+
+.player audio {
+  width: 100%;
+  display: block;
 }
 
 .placeholder, .empty {
@@ -127,6 +139,7 @@ body {
 
 .footer {
   color: var(--muted);
+  text-align: center;
 }
 
 /* Floating action button shown when header is out of view and audio is playing */
