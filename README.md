@@ -1,5 +1,11 @@
 # Lyric Player
 
+[![Build Status](https://jenkins.cronocide.net/buildStatus/icon?job=git.cronocide.net%2Flyric-player%2Fmaster&subject=Jenkins%20Build)](https://jenkins.cronocide.net/job/git.cronocide.net/job/lyric-player/job/master/)
+
+<p align="center">
+  <img src="/screenshot.png" />
+</p>
+
 A minimal React + Vite app that plays an M4A file with synchronized lyrics from a `.lrc` file.
 
 ## Build with Docker (recommended)
