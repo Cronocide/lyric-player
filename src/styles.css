@@ -1,0 +1,154 @@
+:root {
+  color-scheme: light dark;
+  --bg: #0b0c10;
+  --panel: #111318;
+  --text: #e6e6e6;
+  --muted: #9aa0a6;
+  --accent: #4e9af1;
+  --active: #1d2636;
+  --border: #22262e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu,
+    Cantarell, Helvetica Neue, Arial, Apple Color Emoji, Segoe UI Emoji;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 16px;
+}
+
+.header h1 {
+  margin: 0 0 4px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.inputs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.file input[type="file"] {
+  color: var(--muted);
+}
+
+.file.disabled {
+  opacity: 0.6;
+}
+
+.file.disabled input[type="file"] {
+  pointer-events: none;
+}
+
+.player {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.placeholder, .empty {
+  color: var(--muted);
+}
+
+.lyrics {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 320px;
+  display: grid;
+}
+
+.lyrics-scroll {
+  overflow: auto;
+  padding: 12px 0;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  padding: 8px 16px;
+  cursor: pointer;
+  align-items: baseline;
+  transition: background 120ms ease;
+}
+
+.line:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.line.active {
+  background: var(--active);
+  position: relative;
+}
+
+.line .timestamp {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.line .text {
+  white-space: pre-wrap;
+}
+
+.footer {
+  color: var(--muted);
+}
+
+/* Floating action button shown when header is out of view and audio is playing */
+.fab {
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--accent);
+  color: white;
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.fab:hover {
+  filter: brightness(1.05);
+}
