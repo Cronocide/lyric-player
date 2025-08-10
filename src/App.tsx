@@ -47,6 +47,19 @@ export default function App(): JSX.Element {
   const disableAudioInput = hasAudio && hasLyrics
   const disableLrcInput = !hasAudio || (hasAudio && hasLyrics)
 
+  // Best-effort MIME for selected audio (helps some browsers with large files)
+  const [audioMime, setAudioMime] = useState<string | null>(null)
+  function guessAudioMime(file: File | null): string | null {
+    if (!file) return null
+    if (file.type) return file.type
+    const name = file.name.toLowerCase()
+    if (name.endsWith('.m4a') || name.endsWith('.mp4')) return 'audio/mp4'
+    if (name.endsWith('.aac')) return 'audio/aac'
+    if (name.endsWith('.mp3')) return 'audio/mpeg'
+    if (name.endsWith('.wav')) return 'audio/wav'
+    return null
+  }
+
   // Read and parse LRC when selected
   useEffect(() => {
     let cancelled = false
@@ -138,6 +151,7 @@ export default function App(): JSX.Element {
   const onSelectAudio: React.ChangeEventHandler<HTMLInputElement> = (e) => {
     const file = e.target.files?.[0] ?? null
     setAudioFile(file)
+    setAudioMime(guessAudioMime(file))
   }
 
   const onSelectLrc: React.ChangeEventHandler<HTMLInputElement> = (e) => {
@@ -182,7 +196,9 @@ export default function App(): JSX.Element {
 
       <section className="player">
         {audioUrl ? (
-          <audio ref={audioRef} src={audioUrl} controls preload="metadata" />
+          <audio ref={audioRef} controls preload="metadata">
+            <source src={audioUrl} type={audioMime ?? undefined} />
+          </audio>
         ) : (
           <div className="placeholder">Select an audio file to enable playback.</div>
         )}
